@@ -69,11 +69,11 @@ def generate_pages_recursively(dir_path_content, template_path, dest_dir_path, b
         current_item = os.path.join(dir_path_content, item)
         new_file = os.path.join(dest_dir_path, item.replace(".md", ".html"))
         if os.path.isfile(current_item):
-            generate_page(current_item, template_path, new_file)
+            generate_page(current_item, template_path, new_file, basepath)
         else:
             new_content_dir = os.path.join(dir_path_content, item)
             new_dest_dir = os.path.join(dest_dir_path, item)
             print("==================================================")
-            generate_pages_recursively(new_content_dir, template_path, new_dest_dir)
+            generate_pages_recursively(new_content_dir, template_path, new_dest_dir, basepath)
     return
 
