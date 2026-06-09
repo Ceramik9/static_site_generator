@@ -1,8 +1,7 @@
-from textnode import TextNode, TextType
+from update_site import copy_static_files, generate_pages_recursively
 
 def main():
-    node = TextNode("foo", TextType.BOLD, "https://boot.dev")
-    print(node)
-
+    copy_static_files()
+    generate_pages_recursively("content", "template.html", "public")
 
 main()
