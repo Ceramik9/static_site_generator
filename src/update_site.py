@@ -43,7 +43,7 @@ def extract_title(markdown: str) -> str:
             return block[2:]
     raise Exception("Error: Title not found")
 
-def generate_page(from_path, template_path, dest_path):
+def generate_page(from_path, template_path, dest_path, basepath="/"):
     print(f"Generating page from {from_path} to {dest_path} using {template_path}")
     md_path = Path(from_path)
     temp_path = Path(template_path)
@@ -53,11 +53,13 @@ def generate_page(from_path, template_path, dest_path):
     title = extract_title(from_path_content)
     update_title = temp_path_content.replace("{{ Title }}", title)
     update_content = update_title.replace("{{ Content }}", content)
+    update_href = update_content.replace('href="/', f'href="{basepath}')
+    update_src = update_href.replace('src="/', f'src="{basepath}')
     new_file_path = Path(dest_path)
-    new_file_path.write_text(update_content)
+    new_file_path.write_text(update_src)
     return
 
-def generate_pages_recursively(dir_path_content, template_path, dest_dir_path):
+def generate_pages_recursively(dir_path_content, template_path, dest_dir_path, basepath="/"):
     if not os.path.exists(dest_dir_path):
         os.mkdir(dest_dir_path)
         print(f"New {dest_dir_path} directory created.")
@@ -74,7 +76,4 @@ def generate_pages_recursively(dir_path_content, template_path, dest_dir_path):
             print("==================================================")
             generate_pages_recursively(new_content_dir, template_path, new_dest_dir)
     return
-
-
-
 
