@@ -6,7 +6,7 @@ from block_functions import markdown_to_blocks
 from pathlib import Path
 from htmlnode import HTMLNode, markdown_to_html_node
 
-def copy_static_files(static_dir="static", public_dir="public", nested=False):
+def copy_static_files(static_dir="static", public_dir="docs", nested=False):
     if not nested:
         if os.path.exists(public_dir):
             print("Old public directory deleted.")
